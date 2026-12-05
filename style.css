@@ -1,0 +1,27 @@
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+input {
+    padding: 8px;
+    border: 1px solid #465FF1;
+    opacity: 40%;
+    border-radius: 8px;
+}
+
+.validRule {
+    color: #3F9F5A;
+    font-size: 12px;
+}
+
+.invalidRule {
+    color: #E63535;
+    font-size: 12px;
+}
