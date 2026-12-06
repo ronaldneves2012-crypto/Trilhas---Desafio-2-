@@ -1,19 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Cores da marca */
+    --brand-light: #F67841;
+    --brand-mid: #F3541C;
+    --brand-dark: #E43A12;
+    --brand-blue: #2135A6;
+
+    /* Cores dos textos */
+    --text-primary: #292524;
+    --text-secondary: #57534E;
+    --text-tertiary: #8F8881;
+    --text-highlight: #E43A12;
+
+    /* Cores dos fundos */
+    --surface-primary: #FFFFFF;
+    --surface-secondary: #FEE7D6;
+    --surface-disabled: #E7E5E4;
+
+    /* Cores das bordas */
+    --stroke-default: #D6D3D1;
+    --stroke-highlight: #F3541C;
+
+    /* Mensagens de erro */
+    --semantic-error: #DC2626;
+
+    /* Tipografia */
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    background-color: var(--surface-primary);
+    font-size: 16px;
+    line-height: 1.5;
+}
+/* Estrutura principal da página */
+.main-container {
+    display: grid;
+    grid-template-columns: 51.3% 48.7%;
+    min-height: 100vh;
+}
+
+/* Lado esquerdo - Formulário */
+.form-section {
+    padding: 48px 64px 64px;
+    background-color: var(--surface-primary);
+}
+
+/* Lado direito - Painel ilustrativo */
+.illustration-section {
+    background-color: var(--brand-blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 64px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+/* Ilustração */
+.illustration {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+/* Logotipos */
+.logo {
+    width: 100%;
+    max-width: 212px;
+    height: auto;
+}
+/* Títulos e descrição do formulário */
+.form-header {
+    margin-bottom: 48px;
+}
+
+.form-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+form h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
 }
 
 .inputContainer {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
+    margin-bottom: 24px;
 }
 
-input {
-    padding: 8px;
-    border: 1px solid #465FF1;
-    opacity: 40%;
+.inputContainer label {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.inputContainer input,
+.inputContainer select {
+    width: 100%;
+    height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--stroke-default);
     border-radius: 8px;
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 16px;
+}
+
+.inputContainer input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.inputContainer input:focus,
+.inputContainer select:focus {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 1px;
 }
 
 .validRule {
@@ -24,4 +150,87 @@ input {
 .invalidRule {
     color: #E63535;
     font-size: 12px;
+}
+
+.terms-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+.terms-container input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--brand-mid);
+    cursor: pointer;
+}
+
+.terms-container label {
+    font-size: 16px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.terms-container span {
+    color: var(--text-highlight);
+    font-weight: 600;
+}
+/* Botões do formulário */
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.button-container button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel {
+    background-color: var(--surface-primary);
+    color: var(--brand-dark);
+    border: 1px solid var(--brand-dark);
+}
+
+.btn-submit {
+    background-color: var(--brand-dark);
+    color: var(--surface-primary);
+    border: 1px solid var(--brand-dark);
+}
+
+.btn-cancel:hover {
+    background-color: var(--surface-secondary);
+}
+
+.btn-submit:hover {
+    background-color: var(--brand-mid);
+}
+
+.inputContainer input.input-error {
+    border: 1px solid var(--semantic-error);
+}
+
+.inputContainer input.input-error:focus {
+    outline: 2px solid var(--semantic-error);
+    outline-offset: 1px;
+}
+
+
+.error-message {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--semantic-error);
+}
+
+.error-message:empty {
+    display: none;
 }
