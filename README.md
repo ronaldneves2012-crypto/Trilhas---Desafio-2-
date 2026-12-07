@@ -42,8 +42,8 @@ Projeto desenvolvido em dupla durante o Programa Trilhas, com o objetivo de impl
 
 ## Desenvolvedores
 
-- Letícia Avelar
-- Ronald Neves
+- Letícia Avelar Araujo
+- Ronald Neves dos Santos
 
 ## Programa Trilhas
 
